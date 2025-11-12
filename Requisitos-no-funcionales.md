@@ -31,7 +31,7 @@ La carga y visualización de listas que contengan hasta cien registros, como lis
 <hr>
 <h3>Disponibilidad (1 RNF)</h3>
 <p><strong>RNF07 - Disponibilidad del Sistema</strong><br>
-El sistema debe mantener una disponibilidad del noventa y nueve punto nueve por ciento, operando de manera continua las veinticuatro horas del día los siete días de la semana. Esta disponibilidad es necesaria porque los estudiantes pueden tener entregas o consultas de notas fuera del horario académico tradicional.</p>
+El sistema debe mantener una disponibilidad del 99.9%, operando de manera continua las 24 horas del día los siete días de la semana. Esta disponibilidad es necesaria porque los estudiantes pueden tener entregas o consultas de notas fuera del horario académico tradicional.</p>
 <p><strong>Medida:</strong> Monitoreo de uptime durante el período de pruebas del proyecto, con registro de caídas del sistema si las hubiera</p>
 <hr>
 <h3>Escalabilidad (2 RNF)</h3>
