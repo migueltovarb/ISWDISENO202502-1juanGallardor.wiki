@@ -1,538 +1,718 @@
+# Historias de Usuario
 
-### HU001-HU020: Administrador
+**Sistema de Gestión de Estudiantes y Notas**  
+**Total: 15 Historias de Usuario**
 
-| Identificador | HU001 |
-|---------------|-------|
+---
+
+## Administrador (7 HU)
+
+---
+
+### HU01 - Crear Usuarios
+
+| Campo | Descripción |
+|-------|-------------|
+| **Identificador** | HU01 |
 | **Título** | Crear Usuarios del Sistema |
-| **Descripción** | Como administrador del sistema, quiero crear nuevos usuarios asignando nombre completo, email, username, contraseña temporal y rol para incorporar administradores, profesores y estudiantes al sistema. |
-| **Criterios de aceptación** | - El administrador puede crear usuarios especificando: nombre, apellido, email, username, contraseña temporal y rol.<br>- Las contraseñas deben cumplir política: mínimo 8 caracteres, 1 mayúscula, 1 minúscula, 1 número.<br>- Email y username deben ser únicos.<br>- Usuario creado queda marcado con flag mustChangePassword en true.<br>- El sistema registra en auditoría quién creó el usuario y cuándo. |
-| **Wireframe** | (Pendiente) |
-| **Autor** | Juan Pablo Gallardo Rojas |
+| **Como** | Administrador del sistema |
+| **Quiero** | Crear usuarios asignando nombre, email, username, contraseña y rol |
+| **Para** | Incorporar administradores, profesores y estudiantes al sistema |
+| **Prioridad** | Alta |
+| **Estimación** | 8 puntos |
+
+**Criterios de Aceptación:**
+
+- ✓ El formulario debe incluir campos: nombre, apellido, email, username, contraseña, confirmar contraseña, rol
+- ✓ Email debe tener formato válido (contener @) y ser único en el sistema
+- ✓ Username debe tener mínimo 4 caracteres, ser alfanumérico, y único en el sistema
+- ✓ Contraseña debe cumplir: mínimo 8 caracteres, al menos 1 mayúscula, 1 minúscula, 1 número
+- ✓ Campo "confirmar contraseña" debe coincidir con contraseña
+- ✓ Roles disponibles en dropdown: ADMIN, PROFESOR, ESTUDIANTE
+- ✓ Todos los campos son obligatorios
+- ✓ Si email o username ya existen, mostrar error específico: "El email ya está registrado" o "El username ya existe"
+- ✓ Al crear exitosamente, mostrar mensaje: "Usuario creado correctamente"
+- ✓ Sistema registra automáticamente: fecha de creación, usuario que creó
+- ✓ La contraseña se debe almacenar encriptada en la base de datos
+- ✓ Redirigir a la lista de usuarios después de crear
+
+**Wireframe:**  
+_(Pendiente)_
+
+**Notas Adicionales:**  
+La encriptación de contraseñas debe usar BCrypt con factor de trabajo mínimo de 10.
 
 ---
 
-| Identificador | HU002 |
-|---------------|-------|
-| **Título** | Editar Información de Usuarios |
-| **Descripción** | Como administrador del sistema, quiero editar la información de usuarios existentes para mantener actualizada la información. |
-| **Criterios de aceptación** | - El administrador puede editar: nombre, apellido, email, estado (Activo/Inactivo).<br>- No se permite editar username ni contraseña directamente.<br>- Email debe seguir siendo único.<br>- Los cambios quedan registrados en auditoría. |
-| **Wireframe** | (Pendiente) |
-| **Autor** | Juan Pablo Gallardo Rojas |
+### HU02 - Listar Usuarios
+
+| Campo | Descripción |
+|-------|-------------|
+| **Identificador** | HU02 |
+| **Título** | Listar Usuarios del Sistema |
+| **Como** | Administrador del sistema |
+| **Quiero** | Ver la lista de todos los usuarios registrados |
+| **Para** | Gestionar y revisar los usuarios del sistema |
+| **Prioridad** | Alta |
+| **Estimación** | 5 puntos |
+
+**Criterios de Aceptación:**
+
+- ✓ Mostrar tabla con columnas: Nombre Completo, Username, Email, Rol, Estado
+- ✓ Nombre completo debe mostrar: apellido + nombre
+- ✓ Rol debe mostrarse con badge de color (ej: Admin-rojo, Profesor-azul, Estudiante-verde)
+- ✓ Estado debe mostrar: Activo (verde) o Inactivo (gris)
+- ✓ Incluir filtro dropdown por rol con opciones: Todos, Admin, Profesor, Estudiante
+- ✓ Incluir barra de búsqueda que filtre por: nombre, apellido, email o username
+- ✓ La búsqueda debe ser en tiempo real (sin necesidad de botón buscar)
+- ✓ Mostrar 20 usuarios por página con controles de paginación
+- ✓ Indicar total de usuarios encontrados: "Mostrando 20 de 45 usuarios"
+- ✓ Si no hay usuarios, mostrar mensaje: "No se encontraron usuarios"
+- ✓ Cada fila debe tener botones de acción: Ver detalle, Editar (opcional), Activar/Desactivar
+- ✓ Ordenar por defecto alfabéticamente por apellido
+
+**Wireframe:**  
+_(Pendiente)_
+
+**Notas Adicionales:**  
+La búsqueda en tiempo real debe tener un debounce de 300ms para optimizar consultas.
 
 ---
 
-| Identificador | HU003 |
-|---------------|-------|
-| **Título** | Eliminar Usuarios del Sistema |
-| **Descripción** | Como administrador del sistema, quiero eliminar usuarios para dar de baja personal o estudiantes. |
-| **Criterios de aceptación** | - Validación de no tener asignaciones activas.<br>- No se puede eliminar el último administrador.<br>- Implementa eliminación lógica (soft delete).<br>- Requiere confirmación antes de proceder. |
-| **Wireframe** | (Pendiente) |
-| **Autor** | Juan Pablo Gallardo Rojas |
+### HU03 - Crear Curso
+
+| Campo | Descripción |
+|-------|-------------|
+| **Identificador** | HU03 |
+| **Título** | Crear Curso |
+| **Como** | Administrador del sistema |
+| **Quiero** | Crear cursos especificando nombre y descripción |
+| **Para** | Organizar las asignaturas que se dictarán |
+| **Prioridad** | Alta |
+| **Estimación** | 5 puntos |
+
+**Criterios de Aceptación:**
+
+- ✓ Formulario debe incluir campos: nombre del curso (obligatorio), descripción (opcional)
+- ✓ Nombre del curso debe tener entre 3 y 100 caracteres
+- ✓ Descripción puede tener hasta 500 caracteres
+- ✓ El nombre del curso no debe estar duplicado (validar unicidad)
+- ✓ Si el nombre ya existe, mostrar error: "Ya existe un curso con ese nombre"
+- ✓ Sistema genera automáticamente un código único alfanumérico (ej: "CUR-2025-001")
+- ✓ Estado inicial del curso debe ser: Activo
+- ✓ Registrar automáticamente: fecha de creación, usuario administrador que lo creó
+- ✓ Al crear exitosamente, mostrar mensaje: "Curso creado con código: CUR-2025-001"
+- ✓ Redirigir a la pantalla de asignación de profesor para ese curso
+- ✓ Validar que los campos no contengan solo espacios en blanco
+
+**Wireframe:**  
+_(Pendiente)_
+
+**Notas Adicionales:**  
+El código debe seguir el formato: CUR-{AÑO}-{SECUENCIAL} donde el secuencial es autoincremental.
 
 ---
 
-| Identificador | HU004 |
-|---------------|-------|
-| **Título** | Listar Usuarios con Filtros |
-| **Descripción** | Como administrador del sistema, quiero listar todos los usuarios con capacidad de filtrar por rol para gestionar la información. |
-| **Criterios de aceptación** | - Lista completa de usuarios mostrando: nombre, username, email, rol, estado.<br>- Filtros por rol y estado.<br>- Búsqueda por nombre, username o email.<br>- Paginación de 20 usuarios por página. |
-| **Wireframe** | (Pendiente) |
-| **Autor** | Juan Pablo Gallardo Rojas |
+### HU04 - Asignar Profesor a Curso
 
----
-
-| Identificador | HU005 |
-|---------------|-------|
-| **Título** | Crear Materias Académicas |
-| **Descripción** | Como administrador del sistema, quiero crear nuevas materias especificando código, nombre, créditos y descripción. |
-| **Criterios de aceptación** | - Código único, nombre (3-100 caracteres), créditos (1-10), descripción opcional.<br>- Código alfanumérico único en el sistema.<br>- Validación de no duplicados antes de guardar. |
-| **Wireframe** | (Pendiente) |
-| **Autor** | Juan Pablo Gallardo Rojas |
-
----
-
-| Identificador | HU006 |
-|---------------|-------|
-| **Título** | Editar Materias Existentes |
-| **Descripción** | Como administrador del sistema, quiero editar información de materias existentes para corregir errores. |
-| **Criterios de aceptación** | - Editar: nombre, créditos, descripción.<br>- Código es inmutable.<br>- Advertencia si tiene cursos activos asociados.<br>- Registro en auditoría. |
-| **Wireframe** | (Pendiente) |
-| **Autor** | Juan Pablo Gallardo Rojas |
-
----
-
-| Identificador | HU007 |
-|---------------|-------|
-| **Título** | Eliminar Materias del Sistema |
-| **Descripción** | Como administrador del sistema, quiero eliminar materias para dar de baja asignaturas que ya no se ofrecen. |
-| **Criterios de aceptación** | - Validar que no tenga cursos activos en período actual.<br>- Eliminación lógica para integridad histórica.<br>- Confirmación antes de proceder. |
-| **Wireframe** | (Pendiente) |
-| **Autor** | Juan Pablo Gallardo Rojas |
-
----
-
-| Identificador | HU008 |
-|---------------|-------|
-| **Título** | Listar Todas las Materias |
-| **Descripción** | Como administrador del sistema, quiero listar todas las materias con capacidad de búsqueda. |
-| **Criterios de aceptación** | - Lista mostrando: código, nombre, créditos, cantidad de cursos.<br>- Búsqueda por código o nombre.<br>- Ordenamiento por código, nombre o créditos.<br>- Paginación de 20 por página. |
-| **Wireframe** | (Pendiente) |
-| **Autor** | Juan Pablo Gallardo Rojas |
-
----
-
-| Identificador | HU009 |
-|---------------|-------|
-| **Título** | Crear Cursos por Período |
-| **Descripción** | Como administrador del sistema, quiero crear cursos asociándolos a materia y período académico. |
-| **Criterios de aceptación** | - Especificar: materia, período, código de curso, cupo máximo, horario.<br>- Validación de existencia de materia y período.<br>- Código único dentro del período.<br>- Cupo máximo mayor a cero. |
-| **Wireframe** | (Pendiente) |
-| **Autor** | Juan Pablo Gallardo Rojas |
-
----
-
-| Identificador | HU010 |
-|---------------|-------|
-| **Título** | Editar Información de Cursos |
-| **Descripción** | Como administrador del sistema, quiero editar información de cursos existentes. |
-| **Criterios de aceptación** | - Editar: cupo máximo, horario, estado.<br>- No se puede reducir cupo por debajo de inscritos actuales.<br>- Advertencia si tiene estudiantes al cambiar a Inactivo. |
-| **Wireframe** | (Pendiente) |
-| **Autor** | Juan Pablo Gallardo Rojas |
-
----
-
-| Identificador | HU011 |
-|---------------|-------|
-| **Título** | Eliminar Cursos del Sistema |
-| **Descripción** | Como administrador del sistema, quiero eliminar cursos cancelados o creados por error. |
-| **Criterios de aceptación** | - Validar que no tenga estudiantes inscritos ni notas registradas.<br>- Confirmación antes de proceder.<br>- Registro en auditoría. |
-| **Wireframe** | (Pendiente) |
-| **Autor** | Juan Pablo Gallardo Rojas |
-
----
-
-| Identificador | HU012 |
-|---------------|-------|
-| **Título** | Listar Cursos con Filtros |
-| **Descripción** | Como administrador del sistema, quiero listar cursos con filtros para gestionar la oferta académica. |
-| **Criterios de aceptación** | - Mostrar: código, materia, período, profesor, cupos totales y disponibles, estado.<br>- Filtros por: período, materia, estado.<br>- Búsqueda por código o materia.<br>- Paginación de 20 por página. |
-| **Wireframe** | (Pendiente) |
-| **Autor** | Juan Pablo Gallardo Rojas |
-
----
-
-| Identificador | HU013 |
-|---------------|-------|
+| Campo | Descripción |
+|-------|-------------|
+| **Identificador** | HU04 |
 | **Título** | Asignar Profesor a Curso |
-| **Descripción** | Como administrador del sistema, quiero asignar un profesor a un curso específico. |
-| **Criterios de aceptación** | - Validar rol PROFESOR y ausencia de conflictos de horario.<br>- Un curso solo puede tener un profesor principal.<br>- Registro en auditoría. |
-| **Wireframe** | (Pendiente) |
-| **Autor** | Juan Pablo Gallardo Rojas |
+| **Como** | Administrador del sistema |
+| **Quiero** | Asignar un profesor a cada curso |
+| **Para** | Que pueda gestionar las notas de sus estudiantes |
+| **Prioridad** | Alta |
+| **Estimación** | 5 puntos |
+
+**Criterios de Aceptación:**
+
+- ✓ Mostrar lista de cursos activos sin profesor asignado
+- ✓ Al seleccionar un curso, mostrar dropdown con usuarios que tienen rol PROFESOR
+- ✓ El dropdown debe mostrar: nombre completo del profesor + email
+- ✓ Validar que el usuario seleccionado tenga estado Activo
+- ✓ Validar que el usuario seleccionado tenga rol PROFESOR (validación backend)
+- ✓ Un curso solo puede tener UN profesor asignado a la vez
+- ✓ Si el curso ya tiene profesor, mostrar mensaje: "Este curso ya tiene profesor asignado: [nombre]"
+- ✓ Opción para "Reasignar profesor" que permita cambiar el profesor actual
+- ✓ Al reasignar, solicitar confirmación: "¿Está seguro de cambiar al profesor?"
+- ✓ Al asignar exitosamente, mostrar: "Profesor [nombre] asignado correctamente al curso [nombre curso]"
+- ✓ Registrar en auditoría: curso, profesor asignado, fecha, admin que hizo la asignación
+- ✓ Enviar notificación al profesor (opcional): "Has sido asignado al curso X"
+- ✓ Actualizar lista de cursos para mostrar el profesor asignado
+
+**Wireframe:**  
+_(Pendiente)_
+
+**Notas Adicionales:**  
+Considerar implementar notificaciones por email en versiones futuras.
 
 ---
 
-| Identificador | HU014 |
-|---------------|-------|
-| **Título** | Remover Profesor de Curso |
-| **Descripción** | Como administrador del sistema, quiero remover la asignación de un profesor de un curso. |
-| **Criterios de aceptación** | - Validar que no haya notas pendientes de revisión.<br>- Confirmación antes de proceder.<br>- Registro en auditoría. |
-| **Wireframe** | (Pendiente) |
-| **Autor** | Juan Pablo Gallardo Rojas |
+### HU05 - Asignar Estudiantes a Curso
+
+| Campo | Descripción |
+|-------|-------------|
+| **Identificador** | HU05 |
+| **Título** | Asignar Estudiantes a Curso |
+| **Como** | Administrador del sistema |
+| **Quiero** | Asignar estudiantes a los cursos disponibles |
+| **Para** | Que puedan acceder a las notas de ese curso |
+| **Prioridad** | Alta |
+| **Estimación** | 8 puntos |
+
+**Criterios de Aceptación:**
+
+- ✓ Mostrar lista de cursos activos con su profesor asignado
+- ✓ Al seleccionar un curso, mostrar dos listas: "Estudiantes disponibles" y "Estudiantes asignados"
+- ✓ Lista de disponibles debe mostrar solo usuarios con rol ESTUDIANTE y estado Activo
+- ✓ Lista de disponibles NO debe incluir estudiantes ya asignados a ese curso
+- ✓ Cada estudiante debe mostrar: nombre completo, código/username, email
+- ✓ Incluir barra de búsqueda para filtrar estudiantes por nombre o código
+- ✓ Permitir selección múltiple de estudiantes (checkboxes)
+- ✓ Botón "Asignar seleccionados" para agregar estudiantes al curso
+- ✓ Validar que no se puedan asignar estudiantes duplicados (validación backend)
+- ✓ Al asignar, crear registro de inscripción con: curso, estudiante, fecha de asignación, estado: Activo
+- ✓ Mostrar mensaje de confirmación: "X estudiantes asignados correctamente"
+- ✓ Lista de "Estudiantes asignados" debe actualizarse en tiempo real
+- ✓ Opción para remover estudiantes con confirmación: "¿Está seguro de quitar a [nombre] del curso?"
+- ✓ Al remover, validar si el estudiante tiene notas registradas, mostrar advertencia
+- ✓ Registrar en auditoría cada asignación/remoción de estudiante
+
+**Wireframe:**  
+_(Pendiente)_
+
+**Notas Adicionales:**  
+Implementar interfaz dual-list box para mejor UX en la asignación masiva.
 
 ---
 
-| Identificador | HU015 |
-|---------------|-------|
-| **Título** | Asignar Estudiante a Curso Manualmente |
-| **Descripción** | Como administrador del sistema, quiero asignar estudiantes a cursos manualmente. |
-| **Criterios de aceptación** | - Validar rol ESTUDIANTE y cupos disponibles.<br>- Prevenir inscripciones duplicadas.<br>- Decrementar cupos disponibles automáticamente.<br>- Registro en auditoría. |
-| **Wireframe** | (Pendiente) |
-| **Autor** | Juan Pablo Gallardo Rojas |
+### HU06 - Listar Cursos
+
+| Campo | Descripción |
+|-------|-------------|
+| **Identificador** | HU06 |
+| **Título** | Listar Cursos con Asignaciones |
+| **Como** | Administrador del sistema |
+| **Quiero** | Ver todos los cursos con sus asignaciones |
+| **Para** | Gestionar la organización académica |
+| **Prioridad** | Media |
+| **Estimación** | 5 puntos |
+
+**Criterios de Aceptación:**
+
+- ✓ Mostrar tabla con columnas: Código, Nombre, Profesor, Cantidad Estudiantes, Estado
+- ✓ Columna Código debe mostrar el código único generado (ej: CUR-2025-001)
+- ✓ Columna Profesor debe mostrar: nombre completo o "Sin asignar" si no tiene
+- ✓ Columna Cantidad debe mostrar: número de estudiantes inscritos (ej: "15 estudiantes")
+- ✓ Estado debe mostrar: Activo (verde) o Inactivo (gris) con badge
+- ✓ Incluir filtro por estado: Todos, Activos, Inactivos
+- ✓ Incluir barra de búsqueda que filtre por: nombre del curso o código
+- ✓ Cada fila debe tener botones: Ver detalle, Asignar profesor, Asignar estudiantes
+- ✓ Al hacer clic en "Ver detalle" abrir modal o página con:
+  - Información completa del curso
+  - Nombre y email del profesor asignado
+  - Lista completa de estudiantes inscritos
+  - Cantidad de evaluaciones creadas
+  - Promedio general del curso
+- ✓ Ordenar por defecto por fecha de creación (más recientes primero)
+- ✓ Mostrar 20 cursos por página con paginación
+- ✓ Indicar total: "Mostrando 20 de 35 cursos"
+
+**Wireframe:**  
+_(Pendiente)_
+
+**Notas Adicionales:**  
+El modal de detalle debe cargar datos de forma lazy para optimizar rendimiento.
 
 ---
 
-| Identificador | HU016 |
-|---------------|-------|
-| **Título** | Remover Estudiante de Curso |
-| **Descripción** | Como administrador del sistema, quiero remover estudiantes de cursos. |
-| **Criterios de aceptación** | - Incrementar cupos disponibles.<br>- Advertir si tiene notas registradas.<br>- Marcar inscripción como Retirado si tiene notas.<br>- Confirmación requerida. |
-| **Wireframe** | (Pendiente) |
-| **Autor** | Juan Pablo Gallardo Rojas |
+### HU07 - Ver Reportes Académicos
+
+| Campo | Descripción |
+|-------|-------------|
+| **Identificador** | HU07 |
+| **Título** | Ver Reportes Académicos |
+| **Como** | Administrador del sistema |
+| **Quiero** | Ver reportes estadísticos del sistema |
+| **Para** | Conocer el estado académico general |
+| **Prioridad** | Media |
+| **Estimación** | 13 puntos |
+
+**Criterios de Aceptación:**
+
+- ✓ Dashboard debe mostrar cards con las siguientes métricas:
+  - Total de estudiantes registrados (con icono)
+  - Total de profesores registrados (con icono)
+  - Total de cursos activos (con icono)
+  - Total de cursos inactivos
+- ✓ Card de "Promedio General Institucional":
+  - Calcular promedio de todos los estudiantes activos
+  - Mostrar con dos decimales
+  - Mostrar clasificación con color (Bajo/Medio/Alto/Excelente)
+- ✓ Sección "Mejores Cursos":
+  - Listar top 5 cursos con mejor promedio
+  - Mostrar: nombre curso, profesor, promedio, cantidad de estudiantes
+- ✓ Sección "Cursos que requieren atención":
+  - Listar cursos con promedio menor a 3.0
+  - Mostrar: nombre curso, profesor, promedio, cantidad reprobados
+- ✓ Gráfico de barras: "Distribución de estudiantes por clasificación"
+  - Eje X: Bajo, Medio, Alto, Excelente
+  - Eje Y: Cantidad de estudiantes
+- ✓ Indicador de "Tasa de aprobación general":
+  - Porcentaje de estudiantes con promedio ≥ 3.0
+  - Visualización con gauge o barra de progreso
+- ✓ Todas las estadísticas deben calcularse en tiempo real
+- ✓ Tiempo de carga del dashboard completo: menos de 3 segundos
+- ✓ Opción para "Actualizar datos" (botón de refresh)
+- ✓ Mostrar fecha y hora de última actualización
+
+**Wireframe:**  
+_(Pendiente)_
+
+**Notas Adicionales:**  
+Utilizar agregaciones de MongoDB para optimizar las consultas estadísticas. Considerar implementar caché para reportes con actualización cada 5 minutos.
 
 ---
 
-| Identificador | HU017 |
-|---------------|-------|
-| **Título** | Crear Período Académico |
-| **Descripción** | Como administrador del sistema, quiero crear períodos académicos definiendo fechas. |
-| **Criterios de aceptación** | - Nombre, fecha inicio, fecha fin, estado.<br>- Fecha fin posterior a fecha inicio.<br>- Solo un período Activo simultáneamente.<br>- Validación de no solapamiento. |
-| **Wireframe** | (Pendiente) |
-| **Autor** | Juan Pablo Gallardo Rojas |
+## Profesor (5 HU)
 
 ---
 
-| Identificador | HU018 |
-|---------------|-------|
-| **Título** | Editar Período Académico |
-| **Descripción** | Como administrador del sistema, quiero editar períodos académicos existentes. |
-| **Criterios de aceptación** | - Editar: nombre, fechas, estado.<br>- Validación de fechas y solapamiento.<br>- Al activar uno, desactivar el anterior. |
-| **Wireframe** | (Pendiente) |
-| **Autor** | Juan Pablo Gallardo Rojas |
+### HU08 - Ver Estudiantes del Curso
+
+| Campo | Descripción |
+|-------|-------------|
+| **Identificador** | HU08 |
+| **Título** | Ver Estudiantes del Curso |
+| **Como** | Profesor asignado a un curso |
+| **Quiero** | Ver la lista de estudiantes asignados a mis cursos |
+| **Para** | Conocer quiénes están bajo mi responsabilidad |
+| **Prioridad** | Alta |
+| **Estimación** | 5 puntos |
+
+**Criterios de Aceptación:**
+
+- ✓ Solo mostrar cursos donde yo estoy asignado como profesor
+- ✓ Mostrar dropdown o tabs para seleccionar entre mis cursos
+- ✓ Al seleccionar un curso, mostrar tabla con:
+  - Nombre completo (apellido, nombre)
+  - Código/Username del estudiante
+  - Email
+  - Promedio actual del curso (con dos decimales)
+  - Estado: Aprobando (≥3.0) o Reprobando (<3.0)
+- ✓ Columna Estado debe tener indicador visual:
+  - Verde con check para Aprobando
+  - Rojo con X para Reprobando
+  - Gris con guion para "Sin calificar"
+- ✓ Columna Promedio debe mostrar:
+  - Número con dos decimales
+  - Clasificación con color (Bajo/Medio/Alto/Excelente)
+  - "Sin calificar" si no tiene notas aún
+- ✓ Ordenar por defecto alfabéticamente por apellido
+- ✓ Incluir opción para ordenar por: nombre, promedio (mayor a menor, menor a mayor)
+- ✓ Incluir búsqueda por nombre, apellido o código
+- ✓ Mostrar resumen del curso arriba de la tabla:
+  - Total estudiantes
+  - Promedio del curso
+  - Cantidad aprobando / reprobando
+- ✓ Cada fila debe tener botón "Ver detalle" que muestre todas las notas del estudiante
+- ✓ Si el curso no tiene estudiantes asignados, mostrar: "No hay estudiantes inscritos en este curso"
+
+**Wireframe:**  
+_(Pendiente)_
+
+**Notas Adicionales:**  
+Implementar lazy loading si el curso tiene más de 50 estudiantes.
 
 ---
 
-| Identificador | HU019 |
-|---------------|-------|
-| **Título** | Configurar Sistema de Calificaciones |
-| **Descripción** | Como administrador del sistema, quiero definir la configuración global de calificaciones. |
-| **Criterios de aceptación** | - Configurar escala (0.0-5.0), nota mínima aprobatoria (3.0).<br>- Definir clasificaciones: Bajo (0.0-2.9), Medio (3.0-3.9), Alto (4.0-4.5), Excelente (4.6-5.0).<br>- Historial de cambios de configuración. |
-| **Wireframe** | (Pendiente) |
-| **Autor** | Juan Pablo Gallardo Rojas |
+### HU09 - Crear Evaluación con Porcentaje
+
+| Campo | Descripción |
+|-------|-------------|
+| **Identificador** | HU09 |
+| **Título** | Crear Evaluación con Porcentaje |
+| **Como** | Profesor asignado a un curso |
+| **Quiero** | Crear evaluaciones asignando un porcentaje de valor |
+| **Para** | Definir cuánto vale cada nota en la calificación final |
+| **Prioridad** | Alta |
+| **Estimación** | 8 puntos |
+
+**Criterios de Aceptación:**
+
+- ✓ Seleccionar primero el curso de mis cursos asignados
+- ✓ Formulario debe incluir:
+  - Nombre de evaluación (obligatorio, 3-100 caracteres)
+  - Porcentaje (obligatorio, número entre 1 y 100)
+  - Descripción (opcional, hasta 300 caracteres)
+  - Fecha de la evaluación (opcional)
+- ✓ Validar que el nombre no esté duplicado dentro del mismo curso
+- ✓ Mostrar indicador visual de "Porcentaje utilizado" vs "Porcentaje disponible":
+  - Ejemplo: "Has usado 70% de 100% - Quedan 30% disponibles"
+  - Usar barra de progreso visual
+- ✓ Validar que la suma de porcentajes NO exceda 100%
+- ✓ Si intento agregar un porcentaje que exceda 100%, mostrar error:
+  - "No puedes agregar X%, solo quedan Y% disponibles"
+- ✓ Permitir crear evaluaciones aunque no sume 100% aún (en progreso)
+- ✓ Al guardar, mostrar mensaje: "Evaluación creada: [nombre] - [porcentaje]%"
+- ✓ Mostrar lista de evaluaciones ya creadas con: nombre, porcentaje, cantidad de notas registradas
+- ✓ Cada evaluación debe tener opciones: Editar, Eliminar
+- ✓ Al editar porcentaje, recalcular automáticamente los promedios afectados
+- ✓ Al eliminar evaluación, validar:
+  - Si tiene notas registradas, mostrar advertencia: "Esta evaluación tiene X notas. ¿Seguro de eliminar?"
+  - Al confirmar, eliminar evaluación Y todas sus notas asociadas
+- ✓ Mostrar advertencia visual si la suma NO es 100%:
+  - "⚠️ El total de porcentajes debe sumar 100% antes de calcular promedios finales"
+- ✓ NO permitir que se cierren evaluaciones si la suma no es exactamente 100%
+
+**Wireframe:**  
+_(Pendiente)_
+
+**Notas Adicionales:**  
+Validar en backend que la suma sea exactamente 100.0 (no 99.99 ni 100.01) antes de permitir cierre del curso.
 
 ---
 
-| Identificador | HU020 |
-|---------------|-------|
-| **Título** | Ver Reportes Administrativos |
-| **Descripción** | Como administrador del sistema, quiero ver reportes y estadísticas generales. |
-| **Criterios de aceptación** | - Dashboard con: usuarios por rol, cursos activos, materias registradas, estudiantes inscritos, tasa de ocupación.<br>- Filtrar por período académico.<br>- Respuesta en menos de 3 segundos. |
-| **Wireframe** | (Pendiente) |
-| **Autor** | Juan Pablo Gallardo Rojas |
+### HU10 - Registrar Nota en Evaluación
+
+| Campo | Descripción |
+|-------|-------------|
+| **Identificador** | HU10 |
+| **Título** | Registrar Nota en Evaluación |
+| **Como** | Profesor asignado a un curso |
+| **Quiero** | Registrar la calificación de un estudiante en una evaluación específica |
+| **Para** | Llevar el registro de su desempeño |
+| **Prioridad** | Alta |
+| **Estimación** | 13 puntos |
+
+**Criterios de Aceptación:**
+
+- ✓ Seleccionar curso de mis cursos asignados
+- ✓ Validar que el curso tenga evaluaciones creadas que sumen 100%
+- ✓ Si las evaluaciones NO suman 100%, mostrar advertencia pero permitir registro parcial
+- ✓ Mostrar dos opciones de vista:
+  - **Vista por estudiante:** Selecciono estudiante y registro todas sus notas
+  - **Vista por evaluación:** Selecciono evaluación y registro notas de todos los estudiantes
+- ✓ En vista por estudiante:
+  - Dropdown para seleccionar estudiante del curso
+  - Mostrar lista de evaluaciones con inputs para registrar cada nota
+  - Mostrar al lado de cada input: porcentaje de la evaluación
+  - Mostrar debajo de cada input: aporte al promedio en tiempo real
+- ✓ En vista por evaluación:
+  - Dropdown para seleccionar evaluación
+  - Mostrar tabla con: estudiante, input para nota, aporte calculado
+  - Opción de "Guardar todas" al final
+- ✓ Input de nota debe:
+  - Aceptar solo números decimales
+  - Validar rango 0.0 - 5.0
+  - Mostrar error inmediato si está fuera de rango: "La nota debe estar entre 0.0 y 5.0"
+  - Permitir máximo dos decimales
+- ✓ Calcular y mostrar en tiempo real el aporte: nota × (porcentaje/100)
+  - Ejemplo: Nota 4.5 en evaluación 30% → Aporte: 1.35
+- ✓ Al guardar una nota:
+  - Registrar: estudiante, curso, evaluación, nota, fecha/hora actual, profesor
+  - Mostrar confirmación: "Nota registrada correctamente"
+- ✓ Si el estudiante ya tiene nota en esa evaluación, mostrar advertencia:
+  - "Este estudiante ya tiene nota X.X en esta evaluación. ¿Desea sobrescribirla?"
+- ✓ Calcular automáticamente el promedio del estudiante después de guardar
+- ✓ Mostrar promedio actualizado inmediatamente
+- ✓ Validar que el estudiante esté inscrito en el curso (seguridad backend)
+- ✓ Opción para agregar observación opcional (hasta 200 caracteres)
+
+**Wireframe:**  
+_(Pendiente)_
+
+**Notas Adicionales:**  
+Implementar validación de redondeo automático a 2 decimales. El cálculo del aporte debe mostrarse con 2 decimales también.
 
 ---
 
-### HU021-HU031: Profesor
+### HU11 - Editar Nota Registrada
 
-| Identificador | HU021 |
-|---------------|-------|
-| **Título** | Registrar Nota de Estudiante |
-| **Descripción** | Como profesor asignado a un curso, quiero registrar la calificación de un estudiante en una evaluación. |
-| **Criterios de aceptación** | - Solo en cursos asignados al profesor.<br>- Validación de rango 0.0-5.0.<br>- Validar que estudiante esté inscrito.<br>- Observación opcional (máximo 500 caracteres).<br>- Registro automático de fecha/hora.<br>- Auditoría y recálculo automático de promedio. |
-| **Wireframe** | (Pendiente) |
-| **Autor** | Juan Pablo Gallardo Rojas |
+| Campo | Descripción |
+|-------|-------------|
+| **Identificador** | HU11 |
+| **Título** | Editar Nota Registrada |
+| **Como** | Profesor asignado a un curso |
+| **Quiero** | Editar notas previamente registradas |
+| **Para** | Corregir errores de digitación |
+| **Prioridad** | Alta |
+| **Estimación** | 8 puntos |
 
----
+**Criterios de Aceptación:**
 
-| Identificador | HU022 |
-|---------------|-------|
-| **Título** | Editar Nota Previamente Registrada |
-| **Descripción** | Como profesor asignado a un curso, quiero editar notas previamente registradas. |
-| **Criterios de aceptación** | - Solo en período académico activo.<br>- Validación de rango 0.0-5.0.<br>- Guardar en auditoría: nota anterior, nota nueva, usuario, fecha.<br>- Recálculo automático de promedio.<br>- Timestamp de última modificación. |
-| **Wireframe** | (Pendiente) |
-| **Autor** | Juan Pablo Gallardo Rojas |
+- ✓ Solo puedo editar notas de mis cursos asignados (validación backend)
+- ✓ Mostrar lista de notas registradas con:
+  - Estudiante
+  - Evaluación
+  - Nota actual
+  - Fecha de registro
+  - Icono de "editado" si ya fue modificada
+- ✓ Al hacer clic en editar, mostrar modal con:
+  - Información de la nota: estudiante, evaluación, porcentaje
+  - Nota actual (pre-cargada en el input)
+  - Input para nueva nota
+  - Observación actual y opción para modificarla
+- ✓ Validar nueva nota en rango 0.0 - 5.0
+- ✓ Mostrar comparación visual:
+  - "Nota anterior: X.X → Nota nueva: Y.Y"
+  - "Aporte anterior: Z.Z → Aporte nuevo: W.W"
+- ✓ Solicitar confirmación antes de guardar:
+  - "¿Está seguro de cambiar la nota de X.X a Y.Y?"
+- ✓ Al confirmar, guardar en auditoría:
+  - Usuario (profesor)
+  - Fecha y hora exacta del cambio
+  - Nota anterior
+  - Nota nueva
+  - Estudiante afectado
+  - Evaluación
+  - Curso
+  - Razón del cambio (opcional)
+- ✓ Marcar la nota con timestamp de "Última modificación"
+- ✓ Recalcular automáticamente el promedio del estudiante
+- ✓ Mostrar notificación al estudiante: "Tu nota en [evaluación] ha sido actualizada" (opcional)
+- ✓ Mostrar mensaje de éxito: "Nota actualizada correctamente"
+- ✓ Actualizar la tabla de notas sin recargar la página
 
----
+**Wireframe:**  
+_(Pendiente)_
 
-| Identificador | HU023 |
-|---------------|-------|
-| **Título** | Agregar Observaciones a Notas |
-| **Descripción** | Como profesor asignado a un curso, quiero agregar observaciones textuales en las notas. |
-| **Criterios de aceptación** | - Observaciones opcionales de hasta 500 caracteres.<br>- Sanitización de texto.<br>- Visibles para el estudiante.<br>- Registro en auditoría. |
-| **Wireframe** | (Pendiente) |
-| **Autor** | Juan Pablo Gallardo Rojas |
-
----
-
-| Identificador | HU024 |
-|---------------|-------|
-| **Título** | Ver Lista de Estudiantes del Curso |
-| **Descripción** | Como profesor asignado a un curso, quiero ver la lista completa de estudiantes inscritos. |
-| **Criterios de aceptación** | - Mostrar: nombre, código, email, promedio actual.<br>- Ordenar alfabéticamente por apellido.<br>- Búsqueda por nombre o código.<br>- Actualización en tiempo real. |
-| **Wireframe** | (Pendiente) |
-| **Autor** | Juan Pablo Gallardo Rojas |
-
----
-
-| Identificador | HU025 |
-|---------------|-------|
-| **Título** | Registrar Asistencia de Estudiantes |
-| **Descripción** | Como profesor asignado a un curso, quiero registrar la asistencia de estudiantes por fecha. |
-| **Criterios de aceptación** | - Estados: Presente, Ausente, Tarde.<br>- Fecha dentro del período académico.<br>- No permitir fechas futuras.<br>- Registro automático de profesor y timestamp. |
-| **Wireframe** | (Pendiente) |
-| **Autor** | Juan Pablo Gallardo Rojas |
-
----
-
-| Identificador | HU026 |
-|---------------|-------|
-| **Título** | Editar Registros de Asistencia |
-| **Descripción** | Como profesor asignado a un curso, quiero editar registros de asistencia. |
-| **Criterios de aceptación** | - Cambiar estado entre Presente, Ausente, Tarde.<br>- Dentro del período activo.<br>- Registro en auditoría con estado anterior y nuevo.<br>- Recálculo de porcentajes. |
-| **Wireframe** | (Pendiente) |
-| **Autor** | Juan Pablo Gallardo Rojas |
+**Notas Adicionales:**  
+Los registros de auditoría deben almacenarse en una colección separada e inmutable.
 
 ---
 
-| Identificador | HU027 |
-|---------------|-------|
-| **Título** | Ver Reporte de Asistencia |
-| **Descripción** | Como profesor asignado a un curso, quiero ver reportes de asistencia. |
-| **Criterios de aceptación** | - Reporte por estudiante: total clases, presencias, ausencias, tardes, porcentaje.<br>- Reporte por fecha mostrando quiénes faltaron.<br>- Filtrar por rango de fechas.<br>- Exportar a CSV (opcional). |
-| **Wireframe** | (Pendiente) |
-| **Autor** | Juan Pablo Gallardo Rojas |
+### HU12 - Ver Reporte de Notas del Curso
+
+| Campo | Descripción |
+|-------|-------------|
+| **Identificador** | HU12 |
+| **Título** | Ver Reporte de Notas del Curso |
+| **Como** | Profesor asignado a un curso |
+| **Quiero** | Ver el reporte completo de notas de mi curso |
+| **Para** | Analizar el rendimiento general |
+| **Prioridad** | Media |
+| **Estimación** | 13 puntos |
+
+**Criterios de Aceptación:**
+
+- ✓ Seleccionar curso de mis cursos asignados
+- ✓ Mostrar tabla matricial con:
+  - **Filas:** Estudiantes (ordenados alfabéticamente)
+  - **Columnas:** Evaluaciones creadas + Promedio Final
+  - **Celdas:** Notas o "Sin calificar"
+- ✓ Cada celda de nota debe mostrar:
+  - Nota con dos decimales
+  - Color de fondo según clasificación
+- ✓ Columna de Promedio Final debe mostrar:
+  - Promedio ponderado calculado
+  - Estado: Aprobado (verde) o Reprobado (rojo)
+  - "Incompleto" si faltan evaluaciones
+- ✓ Fila de resumen al final con:
+  - Promedio de cada evaluación
+  - Promedio general del curso
+  - Nota más alta del curso
+  - Nota más baja del curso
+- ✓ Panel de estadísticas mostrando:
+  - **Total estudiantes:** X
+  - **Estudiantes aprobando:** Y (porcentaje)
+  - **Estudiantes reprobando:** Z (porcentaje)
+  - **Promedio del curso:** W.WW
+  - **Clasificación del curso:** Alta/Media/Baja
+- ✓ Gráfico de distribución:
+  - Barras o pastel mostrando cantidad de estudiantes por clasificación
+- ✓ Incluir filtros:
+  - Ver solo aprobados
+  - Ver solo reprobados
+  - Ver solo estudiantes sin calificar
+- ✓ Opción para exportar a Excel/CSV (opcional)
+- ✓ Opción para imprimir el reporte
+- ✓ Tiempo de carga: menos de 3 segundos
+- ✓ Al hacer clic en una nota, poder editarla directamente desde la tabla
+
+**Wireframe:**  
+_(Pendiente)_
+
+**Notas Adicionales:**  
+Utilizar librerías como Apache POI para exportación a Excel. Implementar vista responsiva para tablas grandes.
 
 ---
 
-| Identificador | HU028 |
-|---------------|-------|
-| **Título** | Crear Evaluaciones del Curso |
-| **Descripción** | Como profesor asignado a un curso, quiero crear evaluaciones definiendo tipo, nombre y fecha. |
-| **Criterios de aceptación** | - Tipos: Quiz, Taller, Examen, Proyecto.<br>- Nombre obligatorio (hasta 100 caracteres).<br>- Fecha dentro del período académico.<br>- Descripción opcional (hasta 500 caracteres). |
-| **Wireframe** | (Pendiente) |
-| **Autor** | Juan Pablo Gallardo Rojas |
+## Estudiante (3 HU)
 
 ---
 
-| Identificador | HU029 |
-|---------------|-------|
-| **Título** | Editar Evaluaciones Existentes |
-| **Descripción** | Como profesor asignado a un curso, quiero editar evaluaciones existentes. |
-| **Criterios de aceptación** | - Editar: nombre, fecha, descripción.<br>- Tipo es inmutable.<br>- Advertencia si hay notas registradas.<br>- Registro en auditoría. |
-| **Wireframe** | (Pendiente) |
-| **Autor** | Juan Pablo Gallardo Rojas |
+### HU13 - Consultar Mis Notas
+
+| Campo | Descripción |
+|-------|-------------|
+| **Identificador** | HU13 |
+| **Título** | Consultar Mis Notas por Curso |
+| **Como** | Estudiante inscrito en cursos |
+| **Quiero** | Ver todas mis notas organizadas por curso |
+| **Para** | Conocer mi desempeño académico |
+| **Prioridad** | Alta |
+| **Estimación** | 8 puntos |
+
+**Criterios de Aceptación:**
+
+- ✓ Solo puedo ver MIS propias notas (validación de seguridad backend)
+- ✓ Si intento acceder a notas de otro estudiante, retornar error 403 Forbidden
+- ✓ Mostrar lista de mis cursos inscritos con cards o accordions
+- ✓ Cada curso debe mostrar:
+  - Nombre del curso
+  - Código del curso
+  - Nombre del profesor
+  - Promedio actual con dos decimales
+  - Estado: Aprobando/Reprobando/Incompleto
+- ✓ Al expandir un curso, mostrar tabla con mis notas:
+  - Evaluación
+  - Nota obtenida
+  - Porcentaje de la evaluación
+  - Aporte al promedio final
+  - Fecha de registro
+  - Observaciones del profesor (si hay)
+- ✓ Ejemplo de fila:
+  - Parcial 1 | 4.5 | 30% | Aporta: 1.35 | 15/03/2025 | "Buen trabajo"
+- ✓ Si una nota fue modificada, mostrar icono de "editado" con tooltip:
+  - "Última modificación: [fecha]"
+- ✓ Al final de cada curso, mostrar resumen:
+  - Total acumulado hasta ahora
+  - Evaluaciones pendientes
+  - Porcentaje faltante
+- ✓ Ejemplo: "Acumulado: 3.2 de 4.5 posible (faltan 55% de evaluaciones)"
+- ✓ Indicador visual de progreso: barra mostrando porcentaje evaluado
+- ✓ Usar código de colores para clasificación:
+  - Rojo: 0.0-2.9 (Bajo)
+  - Amarillo: 3.0-3.9 (Medio)
+  - Azul: 4.0-4.5 (Alto)
+  - Verde: 4.6-5.0 (Excelente)
+- ✓ Ordenar cursos por: estado (reprobando primero) o alfabéticamente
+- ✓ Si no tengo cursos inscritos, mostrar: "No estás inscrito en ningún curso actualmente"
+- ✓ Si un curso no tiene notas, mostrar: "Aún no hay notas registradas en este curso"
+
+**Wireframe:**  
+_(Pendiente)_
+
+**Notas Adicionales:**  
+Implementar actualización en tiempo real usando WebSockets cuando el profesor registre una nueva nota (opcional).
 
 ---
 
-| Identificador | HU030 |
-|---------------|-------|
-| **Título** | Asignar Porcentajes a Tipos de Evaluación |
-| **Descripción** | Como profesor asignado a un curso, quiero asignar porcentaje de peso a cada tipo de evaluación. |
-| **Criterios de aceptación** | - Porcentajes entre 0 y 100 para cada tipo.<br>- Suma debe ser exactamente 100.<br>- Recálculo automático de promedios al guardar.<br>- Registro en auditoría. |
-| **Wireframe** | (Pendiente) |
-| **Autor** | Juan Pablo Gallardo Rojas |
+### HU14 - Ver Promedio Ponderado por Curso
+
+| Campo | Descripción |
+|-------|-------------|
+| **Identificador** | HU14 |
+| **Título** | Ver Promedio Ponderado por Curso |
+| **Como** | Estudiante inscrito en cursos |
+| **Quiero** | Ver mi promedio ponderado de cada curso |
+| **Para** | Saber si estoy aprobando |
+| **Prioridad** | Alta |
+| **Estimación** | 8 puntos |
+
+**Criterios de Aceptación:**
+
+- ✓ Mostrar para cada curso un card destacado con el promedio
+- ✓ Fórmula de cálculo: Promedio = Σ(nota × porcentaje/100)
+- ✓ Ejemplo de cálculo mostrado:
+  - Parcial 1: 4.5 × 30% = 1.35
+  - Taller: 4.0 × 20% = 0.80
+  - Examen: 3.5 × 50% = 1.75
+  - **Promedio Final = 3.90**
+- ✓ Mostrar promedio con exactamente dos decimales
+- ✓ Mostrar clasificación con badge de color:
+  - Bajo (0.0-2.9): Rojo
+  - Medio (3.0-3.9): Amarillo
+  - Alto (4.0-4.5): Azul
+  - Excelente (4.6-5.0): Verde
+- ✓ Mostrar estado de aprobación:
+  - ✅ "Aprobando" si promedio ≥ 3.0 (verde)
+  - ❌ "Reprobando" si promedio < 3.0 (rojo)
+  - ⏳ "Incompleto" si faltan evaluaciones por calificar (gris)
+- ✓ Si el curso tiene evaluaciones que NO suman 100%:
+  - Calcular promedio parcial
+  - Mostrar advertencia: "⚠️ Promedio parcial (faltan evaluaciones por definir)"
+  - Mostrar: "Evaluado: X% - Pendiente: Y%"
+- ✓ Si no tengo ninguna nota registrada en el curso:
+  - Mostrar: "Sin calificar"
+  - No mostrar número de promedio
+- ✓ Incluir indicador visual de progreso:
+  - Gauge circular mostrando el promedio de 0 a 5
+  - Coloreado según clasificación
+- ✓ Tooltip explicativo al pasar mouse sobre el promedio:
+  - "Tu promedio se calcula sumando: nota × peso de cada evaluación"
+- ✓ Actualización automática cuando el profesor registre/edite notas
+
+**Wireframe:**  
+_(Pendiente)_
+
+**Notas Adicionales:**  
+Usar librería de gráficos como Chart.js o ApexCharts para el gauge visual.
 
 ---
 
-| Identificador | HU031 |
-|---------------|-------|
-| **Título** | Crear Contenido del Curso |
-| **Descripción** | Como profesor asignado a un curso, quiero crear y publicar contenido académico. |
-| **Criterios de aceptación** | - Título (hasta 200 caracteres), descripción (hasta 5000 caracteres), tipo (Tema/Recurso/Lectura).<br>- Estado: Publicado o Borrador.<br>- Solo contenido Publicado visible para estudiantes.<br>- Campo de orden para reorganización. |
-| **Wireframe** | (Pendiente) |
-| **Autor** | Juan Pablo Gallardo Rojas |
+### HU15 - Ver Promedio General
+
+| Campo | Descripción |
+|-------|-------------|
+| **Identificador** | HU15 |
+| **Título** | Ver Promedio General de Todos los Cursos |
+| **Como** | Estudiante inscrito en cursos |
+| **Quiero** | Ver mi promedio general de todos mis cursos |
+| **Para** | Conocer mi rendimiento académico global |
+| **Prioridad** | Alta |
+| **Estimación** | 8 puntos |
+
+**Criterios de Aceptación:**
+
+- ✓ Mostrar card destacado en dashboard principal con:
+  - Título: "Tu Promedio General"
+  - Promedio con dos decimales en tamaño grande
+  - Clasificación con badge de color
+  - Estado general (Aprobando/Reprobando)
+- ✓ Fórmula de cálculo: Promedio General = Σ(promedios de cursos) / cantidad de cursos
+- ✓ Solo incluir en el cálculo cursos que tengan al menos una nota registrada
+- ✓ Ejemplo de cálculo:
+  - Matemáticas: 4.2
+  - Programación: 3.8
+  - Bases de Datos: 4.5
+  - **Promedio General = (4.2 + 3.8 + 4.5) / 3 = 4.17**
+- ✓ Mostrar clasificación del promedio general:
+  - Bajo (0.0-2.9)
+  - Medio (3.0-3.9)
+  - Alto (4.0-4.5)
+  - Excelente (4.6-5.0)
+- ✓ Mostrar estadísticas adicionales:
+  - **Total cursos inscritos:** X
+  - **Cursos aprobando:** Y (verde)
+  - **Cursos reprobando:** Z (rojo)
+  - **Cursos incompletos:** W (gris)
+- ✓ Mostrar distribución visual:
+  - Gráfico de pastel o barras con: aprobados vs reprobados
+- ✓ Mostrar indicador de rendimiento:
+  - "Tasa de aprobación: X%" = (cursos aprobando / total cursos) × 100
+- ✓ Listar los cursos con mejor y peor desempeño:
+  - **Mejor curso:** [nombre] - [promedio]
+  - **Curso que requiere atención:** [nombre] - [promedio]
+- ✓ Si NO tengo ningún curso con notas:
+  - Mostrar: "Sin calificar aún"
+  - No mostrar número de promedio
+  - Mensaje: "Tus notas aparecerán aquí cuando los profesores las registren"
+- ✓ Actualización automática en tiempo real cuando cambien notas
+- ✓ Incluir gauge visual grande mostrando promedio de 0 a 5
+- ✓ Opción para ver histórico de promedios (gráfico de línea) - OPCIONAL
+- ✓ Opción para descargar certificado de notas - OPCIONAL
+
+**Wireframe:**  
+_(Pendiente)_
+
+**Notas Adicionales:**  
+El dashboard debe ser la página principal después del login para estudiantes. Considerar agregar gráfico histórico de evolución del promedio en futuras versiones.
 
 ---
 
-### HU032-HU043: Estudiante
-
-| Identificador | HU032 |
-|---------------|-------|
-| **Título** | Ver Notas por Materia |
-| **Descripción** | Como estudiante inscrito en cursos, quiero consultar todas mis notas por cada materia. |
-| **Criterios de aceptación** | - Lista de materias inscritas.<br>- Por materia: tipo evaluación, calificación, fecha, observaciones.<br>- Solo ver propias notas.<br>- Ordenar por fecha (más recientes primero).<br>- Mostrar promedio actual y estado. |
-| **Wireframe** | (Pendiente) |
-| **Autor** | Juan Pablo Gallardo Rojas |
-
----
-
-| Identificador | HU033 |
-|---------------|-------|
-| **Título** | Ver Detalle de Cada Nota |
-| **Descripción** | Como estudiante inscrito en cursos, quiero ver el detalle completo de cada nota. |
-| **Criterios de aceptación** | - Detalle expandido: tipo, calificación, fecha, observaciones.<br>- Nombre de evaluación si está asociada.<br>- Indicar si fue modificada con fecha de modificación.<br>- Mostrar porcentaje que representa en nota final. |
-| **Wireframe** | (Pendiente) |
-| **Autor** | Juan Pablo Gallardo Rojas |
-
----
-
-| Identificador | HU034 |
-|---------------|-------|
-| **Título** | Ver Promedio por Materia |
-| **Descripción** | Como estudiante inscrito en cursos, quiero ver el promedio individual de cada materia. |
-| **Criterios de aceptación** | - Promedio calculado con dos decimales.<br>- Clasificación: Bajo, Medio, Alto, Excelente.<br>- Código de color para identificación visual.<br>- Sin calificar si no hay notas. |
-| **Wireframe** | (Pendiente) |
-| **Autor** | Juan Pablo Gallardo Rojas |
-
----
-
-| Identificador | HU035 |
-|---------------|-------|
-| **Título** | Ver Promedio General |
-| **Descripción** | Como estudiante inscrito en cursos, quiero ver mi promedio general de todas las materias. |
-| **Criterios de aceptación** | - Promedio general del período actual con dos decimales.<br>- Clasificación correspondiente.<br>- Cantidad de materias aprobadas vs reprobadas.<br>- Cálculo en tiempo real. |
-| **Wireframe** | (Pendiente) |
-| **Autor** | Juan Pablo Gallardo Rojas |
-
----
-
-| Identificador | HU036 |
-|---------------|-------|
-| **Título** | Ver Estado de Aprobación por Materia |
-| **Descripción** | Como estudiante inscrito en cursos, quiero ver si estoy aprobando o reprobando cada materia. |
-| **Criterios de aceptación** | - Estado automático: Aprobado (mayor igual 3.0), Reprobado (menor 3.0).<br>- Indicador visual claro.<br>- En curso si no hay notas.<br>- Actualización automática al registrar notas. |
-| **Wireframe** | (Pendiente) |
-| **Autor** | Juan Pablo Gallardo Rojas |
-
----
-
-| Identificador | HU037 |
-|---------------|-------|
-| **Título** | Ver Clasificación de Promedio |
-| **Descripción** | Como estudiante inscrito en cursos, quiero ver la clasificación de mi promedio. |
-| **Criterios de aceptación** | - Clasificación por materia y general.<br>- Rangos: Bajo (0.0-2.9), Medio (3.0-3.9), Alto (4.0-4.5), Excelente (4.6-5.0).<br>- Código de colores: Rojo, Amarillo, Azul, Verde.<br>- Actualización en tiempo real. |
-| **Wireframe** | (Pendiente) |
-| **Autor** | Juan Pablo Gallardo Rojas |
-
----
-
-| Identificador | HU038 |
-|---------------|-------|
-| **Título** | Ver Registro de Asistencia |
-| **Descripción** | Como estudiante inscrito en cursos, quiero consultar mi registro completo de asistencia por curso. |
-| **Criterios de aceptación** | - Fechas con estado: Presente, Ausente, Tarde.<br>- Resumen: total clases, presencias, ausencias, tardes, porcentaje.<br>- Ordenar cronológicamente.<br>- Filtrar por curso. |
-| **Wireframe** | (Pendiente) |
-| **Autor** | Juan Pablo Gallardo Rojas |
-
----
-
-| Identificador | HU039 |
-|---------------|-------|
-| **Título** | Ver Fechas de Asistencias e Inasistencias |
-| **Descripción** | Como estudiante inscrito en cursos, quiero ver fechas específicas de mis asistencias e inasistencias. |
-| **Criterios de aceptación** | - Lista detallada con día y estado.<br>- Filtrar por: Todas, Solo ausencias, Solo presencias, Solo tardes.<br>- Ordenar ascendente o descendentemente.<br>- Código de colores por estado. |
-| **Wireframe** | (Pendiente) |
-| **Autor** | Juan Pablo Gallardo Rojas |
-
----
-
-| Identificador | HU040 |
-|---------------|-------|
-| **Título** | Inscribir Materias Disponibles |
-| **Descripción** | Como estudiante activo, quiero inscribir materias disponibles en el período activo. |
-| **Criterios de aceptación** | - Ver cursos disponibles: materia, código, profesor, horario, cupos.<br>- Validar cupos disponibles y ausencia de inscripción duplicada.<br>- Validar conflictos de horario.<br>- Decrementar cupos automáticamente.<br>- Crear documento de Inscripción. |
-| **Wireframe** | (Pendiente) |
-| **Autor** | Juan Pablo Gallardo Rojas |
-
----
-
-| Identificador | HU041 |
-|---------------|-------|
-| **Título** | Ver Horario de Clases |
-| **Descripción** | Como estudiante inscrito, quiero ver mi horario semanal de clases. |
-| **Criterios de aceptación** | - Grilla semanal (días vs horas).<br>- Por celda: materia, código, profesor, aula.<br>- Solo cursos inscritos activos.<br>- Colores distintos por materia.<br>- Imprimir o descargar (opcional). |
-| **Wireframe** | (Pendiente) |
-| **Autor** | Juan Pablo Gallardo Rojas |
-
----
-
-| Identificador | HU042 |
-|---------------|-------|
-| **Título** | Ver Contenido de Cursos |
-| **Descripción** | Como estudiante inscrito, quiero acceder al material publicado por el profesor. |
-| **Criterios de aceptación** | - Solo contenido estado Publicado.<br>- Mostrar: título, descripción, tipo, fecha publicación.<br>- Ordenar según orden del profesor.<br>- Expandir para ver contenido completo.<br>- Búsqueda por título. |
-| **Wireframe** | (Pendiente) |
-| **Autor** | Juan Pablo Gallardo Rojas |
-
----
-
-| Identificador | HU043 |
-|---------------|-------|
-| **Título** | Calcular Nota Mínima para Aprobar |
-| **Descripción** | Como estudiante inscrito, quiero calcular qué nota necesito en evaluaciones pendientes para aprobar. |
-| **Criterios de aceptación** | - Mostrar notas actuales y evaluaciones pendientes.<br>- Calcular nota mínima necesaria considerando porcentajes.<br>- Indicar si es matemáticamente imposible aprobar.<br>- Verificar si nota requerida es alcanzable (menor igual 5.0).<br>- Resultado con dos decimales. |
-| **Wireframe** | (Pendiente) |
-| **Autor** | Juan Pablo Gallardo Rojas |
-
----
-
-### HU044-HU053: Sistema General
-
-| Identificador | HU044 |
-|---------------|-------|
-| **Título** | Iniciar Sesión en el Sistema |
-| **Descripción** | Como usuario registrado, quiero iniciar sesión con mis credenciales. |
-| **Criterios de aceptación** | - Login con username/email y contraseña.<br>- Mensaje genérico si credenciales incorrectas.<br>- Redirigir a cambio de contraseña si mustChangePassword igual true.<br>- Bloqueo 5 minutos después de 3 intentos fallidos. |
-| **Wireframe** | (Pendiente) |
-| **Autor** | Juan Pablo Gallardo Rojas |
-
----
-
-| Identificador | HU045 |
-|---------------|-------|
-| **Título** | Cerrar Sesión |
-| **Descripción** | Como usuario autenticado, quiero cerrar mi sesión de forma segura. |
-| **Criterios de aceptación** | - Botón de logout visible desde cualquier pantalla.<br>- Limpiar información de sesión local.<br>- Redirigir a pantalla de login.<br>- No quedan datos sensibles almacenados. |
-| **Wireframe** | (Pendiente) |
-| **Autor** | Juan Pablo Gallardo Rojas |
-
----
-
-| Identificador | HU046 |
-|---------------|-------|
-| **Título** | Cambiar Contraseña desde Perfil |
-| **Descripción** | Como usuario autenticado, quiero cambiar mi contraseña desde mi perfil. |
-| **Criterios de aceptación** | - Ingresar contraseña actual para validación.<br>- Nueva contraseña dos veces (confirmación).<br>- Política: 8 caracteres, 1 mayúscula, 1 minúscula, 1 número.<br>- Nueva contraseña diferente de actual.<br>- Actualizar flag mustChangePassword a false. |
-| **Wireframe** | (Pendiente) |
-| **Autor** | Juan Pablo Gallardo Rojas |
-
----
-
-| Identificador | HU047 |
-|---------------|-------|
-| **Título** | Cambio Obligatorio de Contraseña Temporal |
-| **Descripción** | Como usuario nuevo, quiero cambiar mi contraseña temporal en el primer login. |
-| **Criterios de aceptación** | - Si mustChangePassword igual true, redirigir automáticamente después de login.<br>- No permitir acceso a otras funcionalidades hasta cambiar.<br>- Mensaje explicativo sobre obligatoriedad.<br>- Aplicar misma política de contraseña.<br>- Actualizar flag a false después del cambio. |
-| **Wireframe** | (Pendiente) |
-| **Autor** | Juan Pablo Gallardo Rojas |
-
----
-
-| Identificador | HU048 |
-|---------------|-------|
-| **Título** | Cálculo Automático de Promedio por Materia |
-| **Descripción** | Como sistema, quiero calcular automáticamente el promedio de cada materia al registrar o modificar notas. |
-| **Criterios de aceptación** | - Trigger automático al crear o editar nota.<br>- Considerar todas las notas del estudiante en el curso.<br>- Aplicar porcentajes de peso de cada tipo de evaluación.<br>- Promedio con dos decimales.<br>- Si no hay notas, promedio es null.<br>- Proceso transaccional. |
-| **Wireframe** | (No aplica - Backend) |
-| **Autor** | Juan Pablo Gallardo Rojas |
-
----
-
-| Identificador | HU049 |
-|---------------|-------|
-| **Título** | Cálculo Automático de Promedio General |
-| **Descripción** | Como sistema, quiero calcular automáticamente el promedio general cuando cambia promedio de materia. |
-| **Criterios de aceptación** | - Trigger automático al actualizar promedio de materia.<br>- Promedio aritmético de promedios de todas las materias del período.<br>- Solo materias con al menos una nota.<br>- Promedio con dos decimales.<br>- Proceso transaccional eficiente con aggregation pipeline. |
-| **Wireframe** | (No aplica - Backend) |
-| **Autor** | Juan Pablo Gallardo Rojas |
-
----
-
-| Identificador | HU050 |
-|---------------|-------|
-| **Título** | Validación de Rango de Notas |
-| **Descripción** | Como sistema, quiero validar que todas las notas estén en el rango 0.0-5.0 antes de guardarlas. |
-| **Criterios de aceptación** | - Validación en DTO.<br>- Validación adicional en servicio.<br>- Excepción con mensaje descriptivo si fuera de rango.<br>- HTTP 400 Bad Request en controlador.<br>- Redondeo automático a dos decimales. |
-| **Wireframe** | (No aplica - Backend) |
-| **Autor** | Juan Pablo Gallardo Rojas |
-
----
-
-| Identificador | HU051 |
-|---------------|-------|
-| **Título** | Clasificación Automática de Promedios |
-| **Descripción** | Como sistema, quiero clasificar automáticamente cada promedio según rangos configurados. |
-| **Criterios de aceptación** | - Asignar clasificación al calcular promedio.<br>- Rangos: Bajo (0.0-2.9), Medio (3.0-3.9), Alto (4.0-4.5), Excelente (4.6-5.0).<br>- Servicio centralizado reutilizable.<br>- Almacenar clasificación con promedio.<br>- Actualización automática al cambiar promedio. |
-| **Wireframe** | (No aplica - Backend) |
-| **Autor** | Juan Pablo Gallardo Rojas |
-
----
-
-| Identificador | HU052 |
-|---------------|-------|
-| **Título** | Registro Automático en Log de Auditoría |
-| **Descripción** | Como sistema, quiero registrar automáticamente modificaciones de notas en log de auditoría. |
-| **Criterios de aceptación** | - Entrada automática en cada crear/editar/eliminar nota.<br>- Contenido: usuario, fecha/hora, tipo acción, entidad afectada, valores anterior y nuevo.<br>- Colección separada AuditoriaLog en MongoDB.<br>- Logs inmutables.<br>- No afectar rendimiento (asíncrono). |
-| **Wireframe** | (No aplica - Backend) |
-| **Autor** | Juan Pablo Gallardo Rojas |
-
----
-
-| Identificador | HU053 |
-|---------------|-------|
-| **Título** | Búsqueda Global de Entidades |
-| **Descripción** | Como usuario del sistema, quiero buscar y filtrar estudiantes, profesores, materias y cursos. |
-| **Criterios de aceptación** | - Búsqueda global por: nombre, apellido, email, username, código (usuarios); código, nombre (materias); código, materia, profesor (cursos).<br>- Case-insensitive con regex.<br>- Resultados agrupados por tipo.<br>- Máximo 5 resultados por categoría en vista rápida.<br>- Paginación de 20 elementos.<br>- Respuesta en menos de 2 segundos con índices MongoDB. |
-| **Wireframe** | (Pendiente) |
-| **Autor** | Juan Pablo Gallardo Rojas |
-
----
+**Fecha:** Noviembre 2025  
+**Autor:** Juan Pablo Gallardo Rojas  
+**Universidad:** Universidad Cooperativa de Colombia
